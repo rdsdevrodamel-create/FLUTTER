@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:myappdemo/pages/screen1.dart';
-import 'package:myappdemo/pages/screen2.dart';
-import 'package:myappdemo/BottomNav.dart';
-import 'package:myappdemo/splash.dart';
-//import 'package:myappdemo/splash.dart';
+import 'package:rpos/pages/screen1.dart';
+import 'package:rpos/pages/screen2.dart';
+import 'package:rpos/BottomNav.dart';
+import 'package:rpos/splash.dart';
+//import 'package:rpos/splash.dart';
 
 void main() {
   runApp(const MyApp());

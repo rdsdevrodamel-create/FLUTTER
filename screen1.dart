@@ -37,51 +37,26 @@ class _Screen1State extends State<Screen1> {
 
 
   final List<Map<String, dynamic>> items = [
-    {
-      'icn': Icons.local_pharmacy,
-      'title': "Pharmacy",
-      'subtitle': "Drug/Medicine",
-    },
-    {
-      'icn': Icons.shopping_bag,
-      'title': "Grocery",
-      'subtitle': "Grocery Items",
-    },
-    {
-      'icn': Icons.badge,
-      'title': "Promotions",
-      'subtitle': "Grocery & Medicine",
-    },
-    {
-      'icn': Icons.motorcycle,
-      'title': "Track Order",
-      'subtitle': "Ordered Item",
-    },
-     {
-      'icn': Icons.motorcycle,
-      'title': "Track Order",
-      'subtitle': "Ordered Item",
-    },
-     {
-      'icn': Icons.motorcycle,
-      'title': "Track Order",
-      'subtitle': "Ordered Item",
-    },
-     {
-      'icn': Icons.motorcycle,
-      'title': "Track Order",
-      'subtitle': "Ordered Item",
-    },
-     {
-      'icn': Icons.motorcycle,
-      'title': "Track Order",
-      'subtitle': "Ordered Item",
-    },
-     {
-      'icn': Icons.motorcycle,
-      'title': "Track Order",
-      'subtitle': "Ordered Item",
-    },
+   {
+    'imgUrl': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIxfDYkg0z3gaDuEDs6axCONXw2wctqmSPJ5Z1qLuz-Qg7R48cFdI4M74&s=10', // O gamitin ang direct URL ng Biogesic
+    'title': "Biogesic",
+    'subtitle': "Paracetamol 500mg",
+  },
+  {
+    'imgUrl': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPrRImp5gujscdhIesPm9Pyr370aUaJVCa7x5C5NYWUFjGAr84p62k0D8&s=10', // Alaxan FR placeholder o direct URL
+    'title': "Alaxan FR",
+    'subtitle': "Ibuprofen + Paracetamol",
+  },
+  {
+    'imgUrl': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0myNVTKNyjJc25NJLMTytfIqSy3sebfpoA1vVsgXuzm27JVJmuMAnQkg&s=10', // Diatabs placeholder o direct URL
+    'title': "Diatabs",
+    'subtitle': "Loperamide Hydrochloride",
+  },
+  {
+    'imgUrl': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu-ARG-ruq_Gf0KhOJY0ybOLm2eTI6cwXFL240SSXQA7cmvvU8QOOBLBcf&s=10', // Diatabs placeholder o direct URL
+    'title': "Bioflu",
+    'subtitle': "Phenylephrine Hydrochloride + Chlorphenamine Maleate + Paracetamol",
+  },
     
   ];
 
@@ -203,77 +178,73 @@ class _Screen1State extends State<Screen1> {
 
             SizedBox(height: 10,),
 
-            Padding(padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Hot deals"),
-
-                  GestureDetector(
-                    onTap: (){
-                      msgBox(context, "TESTING");
-                    },
-                    child: Text("See All" , style: TextStyle(color: Colors.blueAccent),),
-                  )
-                  
-                ],
-              ),
-            ),
-
-            Padding(
-              padding: EdgeInsets.only(left: 20, right:  20),
-              child:  Divider(color: Colors.grey, thickness: 2,),
-            ),
-           
-                   
              Expanded(
                 child: SingleChildScrollView(
-                  child: Container(
-                        width: double.infinity,
-                        decoration:  BoxDecoration(
-                          color: primaryColor,                          
-                        ),
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 1.0,
-                          ),
-                          itemCount: items.length,
-                          itemBuilder: (context, index) {
-                            final item = items[index];
-                            return cardCon(
-                              icn: item['icn'],
-                              title: item['title'],
-                              subtitle: item['subtitle'],
-                              tap: () {          
-                                switch (item['title']){
-                                  case 'Pharmacy':
-                                     msgBox(context, item['title']);
-                                  case 'Grocery':
-                                     msgBox(context, item['title']);
-                                }                      
-                                 
+                  child: Column(
+                    children: [
+                      Padding(padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Hot deals"),
+                            GestureDetector(
+                              onTap: ()
+                              {
+                                msgBox(context, "TESTING");
                               },
-                            );
-                          },
+                              child: Text("See All" , style: TextStyle(color: Colors.blueAccent),),
+                            ),
+                          ],
                         ),
                       ),
+                   
+                      Container(
+                            width: double.infinity,
+                            decoration:  BoxDecoration(
+                              color: primaryColor,                          
+                            ),
+                            child: GridView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 12,
+                                childAspectRatio: 1.0,
+                              ),
+                              itemCount: items.length,
+                              itemBuilder: (context, index) {
+                                final item = items[index];
+                                return cardCon(
+                                  imgUrl: item['imgUrl'],
+                                  title: item['title'],
+                                  subtitle: item['subtitle'],
+                                  tap: () {          
+                                    switch (item['title']){
+                                      case 'Pharmacy':
+                                        msgBox(context, item['title']);
+                                      case 'Grocery':
+                                        msgBox(context, item['title']);
+                                    }                      
+                                    
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                    ],
+                  ),
                 ),
-                ),
+              ),
               
-
-
           ],
         ),
       ),
     );
   }
 
-    Widget cardCon({required IconData icn, String? title, String? subtitle ,VoidCallback? tap}) {
+    Widget cardCon({ String? imgUrl, String? title, String? subtitle ,VoidCallback? tap}) {
     return Center(
       child: SizedBox(
         width: double.infinity,
@@ -290,8 +261,29 @@ class _Screen1State extends State<Screen1> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(icn, size: 36),
+
+                  Expanded(
+                  child: Image.network(
+                    imgUrl ?? '',
+                    fit: BoxFit.contain,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return const Center(
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Icon(
+                        Icons.medical_services_outlined,
+                        size: 36,
+                        color: Colors.grey,
+                      );
+                    },
+                  ),
+                ),
+
                   const SizedBox(height: 8),
+
                   Text(
                     title ?? '',
                     textAlign: TextAlign.center,
@@ -301,7 +293,7 @@ class _Screen1State extends State<Screen1> {
                   Text(
                     subtitle ?? '',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    style: const TextStyle(fontSize: 12, color: Colors.grey, overflow: TextOverflow.ellipsis),
                   ),
                 ],
               ),

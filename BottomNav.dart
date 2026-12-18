@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myappdemo/pages/screen1.dart';
-import 'package:myappdemo/pages/screen2.dart';
+import 'package:rpos/pages/screen1.dart';
+import 'package:rpos/pages/screen2.dart';
 
 class bottomNav extends StatefulWidget {
   const bottomNav({super.key});
@@ -26,14 +26,22 @@ class bottomNavState extends State<bottomNav> {
         automaticallyImplyLeading: false,
         toolbarHeight: 72,
         title: Image.asset(
-            'asset/rds.png',
+            'asset/logoheader.png',
             height: 50,
             fit: BoxFit.contain,
           ),
           
         actions: [
-          IconButton(onPressed: () => Navigator.pushNamed(context, '/screen2', arguments: {'name': '123'}), 
-          icon: Icon(Icons.shopping_cart), color: Color(0xFFB51B24),),
+          IconButton(onPressed: () => 
+            Navigator.pushNamed(context, 
+              '/screen2', 
+              arguments: {
+                'name': '123'
+                }
+              ), 
+          icon: Icon(Icons.shopping_cart),
+          color: Color(0xFFB51B24),
+          ),
         ],
         backgroundColor: Colors.white,
       ),
