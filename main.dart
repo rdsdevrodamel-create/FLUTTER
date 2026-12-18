@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:myappdemo/screen1.dart';
-import 'package:myappdemo/screen2.dart';
+import 'package:myappdemo/pages/screen1.dart';
+import 'package:myappdemo/pages/screen2.dart';
 import 'package:myappdemo/BottomNav.dart';
+import 'package:myappdemo/splash.dart';
 //import 'package:myappdemo/splash.dart';
 
 void main() {
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
      // initialRoute: '/',
-      home: bottomNav(),
+      home: Splash(),
       routes: {
        //   '/': (context) => Splash(),
           '/bottomNv': (context) =>  bottomNav(),

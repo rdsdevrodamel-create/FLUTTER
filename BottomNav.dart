@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myappdemo/screen1.dart';
-import 'package:myappdemo/screen2.dart';
+import 'package:myappdemo/pages/screen1.dart';
+import 'package:myappdemo/pages/screen2.dart';
 
 class bottomNav extends StatefulWidget {
   const bottomNav({super.key});
@@ -21,18 +21,21 @@ class bottomNavState extends State<bottomNav> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(    
+    return Scaffold(          
       appBar: AppBar(
-        title: Text(
-                    "RODAMEL DRUGSTORE INC.",
-                    style: TextStyle(
-                      fontSize: 18
-                    ),
-                  ),
+        automaticallyImplyLeading: false,
+        toolbarHeight: 72,
+        title: Image.asset(
+            'asset/rds.png',
+            height: 50,
+            fit: BoxFit.contain,
+          ),
+          
         actions: [
           IconButton(onPressed: () => Navigator.pushNamed(context, '/screen2', arguments: {'name': '123'}), 
-          icon: Icon(Icons.shopping_cart)),
+          icon: Icon(Icons.shopping_cart), color: Color(0xFFB51B24),),
         ],
+        backgroundColor: Colors.white,
       ),
       body: Stack(            
             children: [
@@ -57,11 +60,11 @@ Widget BoxCon(){
   return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(20)),
-        color: Colors.deepPurple,
+        color: const Color(0xFFB51B24),
         // Adds a subtle shadow so it looks like it is floating
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.25),
+            color: Colors.black.withValues(alpha: 0.25),
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),

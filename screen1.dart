@@ -57,12 +57,39 @@ class _Screen1State extends State<Screen1> {
       'title': "Track Order",
       'subtitle': "Ordered Item",
     },
+     {
+      'icn': Icons.motorcycle,
+      'title': "Track Order",
+      'subtitle': "Ordered Item",
+    },
+     {
+      'icn': Icons.motorcycle,
+      'title': "Track Order",
+      'subtitle': "Ordered Item",
+    },
+     {
+      'icn': Icons.motorcycle,
+      'title': "Track Order",
+      'subtitle': "Ordered Item",
+    },
+     {
+      'icn': Icons.motorcycle,
+      'title': "Track Order",
+      'subtitle': "Ordered Item",
+    },
+     {
+      'icn': Icons.motorcycle,
+      'title': "Track Order",
+      'subtitle': "Ordered Item",
+    },
     
   ];
 
   @override
   Widget build(BuildContext context) {
+    Color primaryColor = Colors.white;
     return Scaffold(
+      backgroundColor: primaryColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -112,7 +139,7 @@ class _Screen1State extends State<Screen1> {
                 width: double.infinity,
                 height: 100,                
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Color(0xFFB51B24),
                   borderRadius: BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10))
                 ),
                 child: Row(
@@ -122,7 +149,7 @@ class _Screen1State extends State<Screen1> {
                         width: 150,
                         child: Text("Your Health and Needs in one place.",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: primaryColor,
                             ),
                           ),
                       ),
@@ -137,20 +164,108 @@ class _Screen1State extends State<Screen1> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  SizedBox(                  
-                    child: CircleAvatar(
-                      child: IconButton(onPressed: (){}, icon: Icon(Icons.local_pharmacy)),
-                    ),
+                  SizedBox( 
+                    child: Column(
+                      children: [
+                          CircleAvatar(
+                            child: IconButton(onPressed: (){}, icon: Icon(Icons.local_pharmacy)),
+                          ),
+                          Center(
+                            child:  Text("Pharmacy", 
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                          )                          
+                      ],
+                    )                                     
                   ),    
 
-                  SizedBox(
-                    child: CircleAvatar(
-                      child: IconButton(onPressed: (){}, icon: Icon(Icons.shopping_bag)),
-                    ),
-                  ),         
+                  SizedBox( 
+                    child: Column(
+                      children: [
+                          CircleAvatar(
+                            child: IconButton(onPressed: (){}, icon: Icon(Icons.shopping_bag)),
+                          ),
+                          Center(
+                            child:  Text("Grocery", 
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                          )
+                      ],
+                    )                                     
+                  ),          
                 ],
               ),
             ),  
+
+            SizedBox(height: 10,),
+
+            Padding(padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Hot deals"),
+
+                  GestureDetector(
+                    onTap: (){
+                      msgBox(context, "TESTING");
+                    },
+                    child: Text("See All" , style: TextStyle(color: Colors.blueAccent),),
+                  )
+                  
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: EdgeInsets.only(left: 20, right:  20),
+              child:  Divider(color: Colors.grey, thickness: 2,),
+            ),
+           
+                   
+             Expanded(
+                child: SingleChildScrollView(
+                  child: Container(
+                        width: double.infinity,
+                        decoration:  BoxDecoration(
+                          color: primaryColor,                          
+                        ),
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 1.0,
+                          ),
+                          itemCount: items.length,
+                          itemBuilder: (context, index) {
+                            final item = items[index];
+                            return cardCon(
+                              icn: item['icn'],
+                              title: item['title'],
+                              subtitle: item['subtitle'],
+                              tap: () {          
+                                switch (item['title']){
+                                  case 'Pharmacy':
+                                     msgBox(context, item['title']);
+                                  case 'Grocery':
+                                     msgBox(context, item['title']);
+                                }                      
+                                 
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                ),
+                ),
+              
+
 
           ],
         ),
@@ -164,6 +279,7 @@ class _Screen1State extends State<Screen1> {
         width: double.infinity,
         //height: 150,
         child: Card(
+          color: Colors.white,
           elevation: 4,
           margin: EdgeInsets.zero, // Removed margin to let SizedBox manage size
           child: InkWell(
