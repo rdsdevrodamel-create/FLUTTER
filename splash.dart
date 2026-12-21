@@ -17,7 +17,7 @@ class _SplashState extends State<Splash> {
     Timer(const Duration(seconds: 5), () {
       if (!mounted) return;
 
-      Navigator.pushReplacementNamed(context, '/bottomNv');
+      Navigator.popAndPushNamed(context, '/bottomNv');
     });
   }
 
