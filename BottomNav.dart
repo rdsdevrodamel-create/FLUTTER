@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:rpos/pages/screen1.dart';
-import 'package:rpos/pages/screen2.dart';
+import 'package:myappdemo/AppBarHeader.dart';
+import 'package:myappdemo/pages/screen1.dart';
+import 'package:myappdemo/pages/screen2.dart';
 
 class bottomNav extends StatefulWidget {
   const bottomNav({super.key});
@@ -21,30 +22,9 @@ class bottomNavState extends State<bottomNav> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(          
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        toolbarHeight: 72,
-        title: Image.asset(
-            'asset/logoheader.png',
-            height: 50,
-            fit: BoxFit.contain,
-          ),
-          
-        actions: [
-          IconButton(onPressed: () => 
-            Navigator.pushNamed(context, 
-              '/screen2', 
-              arguments: {
-                'name': '123'
-                }
-              ), 
-          icon: Icon(Icons.shopping_cart),
-          color: Color(0xFFB51B24),
-          ),
-        ],
-        backgroundColor: Colors.white,
-      ),
+    return Scaffold( 
+      resizeToAvoidBottomInset: false,         
+      appBar: AppBarHeader(),
       body: Stack(            
             children: [
                 screens[selectedindex],

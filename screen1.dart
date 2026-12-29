@@ -109,30 +109,53 @@ class _Screen1State extends State<Screen1> {
             ),
 
             Padding(
-              padding: EdgeInsets.only(left: 10, right: 0),
+              padding: const EdgeInsets.only(left: 10),
               child: Container(
                 width: double.infinity,
-                height: 100,                
-                decoration: BoxDecoration(
+                height: 150,
+                padding: const EdgeInsets.all(16), // Moved padding here and adjusted to 16 so content fits comfortably
+                decoration: const BoxDecoration(
                   color: Color(0xFFB51B24),
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10))
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(10),
+                    bottomLeft: Radius.circular(10),
+                  ),
                 ),
                 child: Row(
                   children: [
-                    Padding(padding: EdgeInsets.all(20),
-                      child: SizedBox(
-                        width: 150,
-                        child: Text("Your Health and Needs in one place.",
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start, // Aligns text and button to the left
+                      mainAxisAlignment: MainAxisAlignment.spaceAround, // Spaces text and button cleanly
+                      children: [
+                        SizedBox(
+                          width: 150,
+                          child: Text(
+                            "Your Health and Needs in one place.",
                             style: TextStyle(
-                              color: primaryColor,
+                              color: primaryColor, // Ensure primaryColor is defined (e.g., Colors.white)
+                              fontSize: 16,
                             ),
                           ),
-                      ),
+                        ),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white, // Contrasts nicely with the red banner
+                            foregroundColor: const Color(0xFFB51B24), // Matches banner color
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                            minimumSize: Size.zero, // Removes excess default button height
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: () {},
+                          child: const Text('Shop Now'),
+                        ),
+                      ],
                     ),
+                    // You can add an Image or Icon here on the right side of the Row
                   ],
                 ),
               ),
             ),
+
             SizedBox(height: 10,),
             Padding(
               padding: EdgeInsets.all(10),
@@ -143,7 +166,11 @@ class _Screen1State extends State<Screen1> {
                     child: Column(
                       children: [
                           CircleAvatar(
-                            child: IconButton(onPressed: (){}, icon: Icon(Icons.local_pharmacy)),
+                            child: IconButton(
+                              onPressed: (){
+                                   Navigator.pushNamed(context, '/scPharma');
+                              }, 
+                              icon: Icon(Icons.local_pharmacy)),
                           ),
                           Center(
                             child:  Text("Pharmacy", 
@@ -160,7 +187,11 @@ class _Screen1State extends State<Screen1> {
                     child: Column(
                       children: [
                           CircleAvatar(
-                            child: IconButton(onPressed: (){}, icon: Icon(Icons.shopping_bag)),
+                            child: IconButton(
+                              onPressed: (){
+                               
+                              }, 
+                              icon: Icon(Icons.shopping_bag)),
                           ),
                           Center(
                             child:  Text("Grocery", 
@@ -220,14 +251,8 @@ class _Screen1State extends State<Screen1> {
                                   imgUrl: item['imgUrl'],
                                   title: item['title'],
                                   subtitle: item['subtitle'],
-                                  tap: () {          
-                                    switch (item['title']){
-                                      case 'Pharmacy':
-                                        msgBox(context, item['title']);
-                                      case 'Grocery':
-                                        msgBox(context, item['title']);
-                                    }                      
-                                    
+                                  tap: () {                                                             
+                                    msgBox(context, item['title']);
                                   },
                                 );
                               },
